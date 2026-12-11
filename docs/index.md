@@ -16,12 +16,12 @@ FoodSeq identifies the plants and animals in a person's diet from DNA in stool. 
 * **A pipeline** that takes sequencing output to a phyloseq object, plus a tool that removes human reads before public deposition: [mb-pipeline](https://github.com/LAD-LAB/mb-pipeline). See [Creating a Phyloseq](pipeline.md).
 * **A curated reference database of human foods** for both markers: [food-dbs](https://github.com/LAD-LAB/food-dbs), with versioned releases archived on [Zenodo](https://doi.org/10.5281/zenodo.22756737). See [Creating the References](references.md).
 * **A common-name map** that turns sequences into recognizable food names. See [Assigning Common Names](commonnames.md).
-* **An R package, [foodseq.tools](https://github.com/LAD-LAB/foodseq.tools)**, for quality control, taxonomy assignment, common names, harmonizing related sequences across runs, and PCA. See [Post-Phyloseq Processing and Analysis](processing.md).
+* **An R package, [foodseq.tools](https://github.com/LAD-LAB/foodseq.tools)**, for quality control, taxonomy assignment, common names, harmonizing related sequences across runs, and PCA. See [Post-Phyloseq Processing](processing.md) and [Analysis](analysis.md).
 
 ## Where to start
 
-* **Starting from samples:** [Wet Lab Protocols](wetlab.md), then [Creating a Phyloseq](pipeline.md), then [Post-Phyloseq Processing and Analysis](processing.md).
-* **Starting from sequencing data:** [Creating a Phyloseq](pipeline.md), then [Post-Phyloseq Processing and Analysis](processing.md).
+* **Starting from samples:** [Wet Lab Protocols](wetlab.md), then [Creating a Phyloseq](pipeline.md), then [Post-Phyloseq Processing](processing.md), then [Analysis](analysis.md).
+* **Starting from sequencing data:** [Creating a Phyloseq](pipeline.md), then [Post-Phyloseq Processing](processing.md), then [Analysis](analysis.md).
 * **New to DNA metabarcoding, R, GitHub, or a computing cluster:** start with [Getting Started](intro.md).
 
 !!! tip "General and Duke instructions"

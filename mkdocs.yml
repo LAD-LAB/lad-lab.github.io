@@ -15,7 +15,7 @@ nav:
   - Sequencing: sequencing.md
 - Creating the References: references.md
 - Creating a Phyloseq: pipeline.md
-- Post-Phyloseq Processing and Analysis:
+- Post-Phyloseq Processing:
   - Overview: processing.md
   - Merging Phyloseqs: merging.md
   - Assigning Common Names: commonnames.md
@@ -26,9 +26,11 @@ nav:
   - Agglomerating Taxa: glomming.md
   - Calculating Diversity: diversity.md
   - Relative Abundance and CLR Transform: abundance.md
+  - Anonymizing Human Reads: anonymizer.md
+- Analysis:
+  - Analyzing FoodSeq Data: analysis.md
   - Creating a PCA Plot: pca.md
   - PCA Projection: projection.md
-  - Anonymizing Human Reads: anonymizer.md
 
 theme:
   name: material
