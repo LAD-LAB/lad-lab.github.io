@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="stylesheets/extra.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -62,7 +62,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-1LM4D2NZZL"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-1LM4D2NZZL",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-1LM4D2NZZL",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-1LM4D2NZZL"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-1LM4D2NZZL",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-1LM4D2NZZL",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -1829,24 +1829,20 @@
 <p>If <code>process_qiime_run()</code> fails, delete any newly created files in <code>qiime.dir.trnL</code> and <code>qiime.dir.12S</code> before re-running. The function expects to find the raw pipeline output files and may conflict with partially written results from a previous attempt.</p>
 </details>
 <h3 id="data-preparation">Data Preparation</h3>
-<p>Now we create ASV tables from the QIIME 2 output. The <code>join_table_seqs()</code> function reads in the denoised feature table and representative sequences, replaces hash identifiers with actual DNA sequences, and transposes the table so that rows are samples and columns are ASVs. Then, <code>dada2::collapseNoMismatch()</code> merges any ASVs that are perfect subsequences of one another:</p>
+<p>Now we create ASV tables from the QIIME 2 output. The <code>join_table_seqs()</code> function reads in the denoised feature table and representative sequences, replaces hash identifiers with actual DNA sequences, and transposes the table so that rows are samples and columns are ASVs:</p>
 <div class="language-r highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">if</span><span class="p">(</span><span class="nf">dir.exists</span><span class="p">(</span><span class="n">qiime.dir.trnL</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">qiime.asvtab.trnL</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dada2</span><span class="o">::</span><span class="nf">collapseNoMismatch</span><span class="p">(</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="nf">join_table_seqs</span><span class="p">(</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">      </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.trnL</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-table.qza'</span><span class="p">)),</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">      </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.trnL</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-seqs.qza'</span><span class="p">))</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">  </span><span class="p">)</span>
-</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="p">}</span>
-</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>
-</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="kr">if</span><span class="p">(</span><span class="nf">dir.exists</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">  </span><span class="n">qiime.asvtab.12S</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dada2</span><span class="o">::</span><span class="nf">collapseNoMismatch</span><span class="p">(</span>
-</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">    </span><span class="nf">join_table_seqs</span><span class="p">(</span>
-</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">      </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-table.qza'</span><span class="p">)),</span>
-</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">      </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-seqs.qza'</span><span class="p">))</span>
-</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a><span class="w">  </span><span class="p">)</span>
-</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a><span class="p">}</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">qiime.asvtab.trnL</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">join_table_seqs</span><span class="p">(</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.trnL</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-table.qza'</span><span class="p">)),</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.trnL</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-seqs.qza'</span><span class="p">))</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="p">)</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="p">}</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="kr">if</span><span class="p">(</span><span class="nf">dir.exists</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">  </span><span class="n">qiime.asvtab.12S</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">join_table_seqs</span><span class="p">(</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">    </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-table.qza'</span><span class="p">)),</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">    </span><span class="nf">read_qza</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">qiime.dir.12S</span><span class="p">,</span><span class="w"> </span><span class="s">'4_denoised-seqs.qza'</span><span class="p">))</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">  </span><span class="p">)</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="asv-length-histograms">ASV Length Histograms</h3>
 <p>For quality control, plot a histogram of ASV read lengths with the <code>plot_asv_length_hist()</code> function. The histograms include dashed red lines at the expected length range for the marker, which helps identify any unusually short or long sequences that may warrant further inspection.</p>
@@ -1986,7 +1982,7 @@
 <pre class="mermaid"><code>graph TD
   A[sequencing data] --&gt;|cluster pipeline| B[demultiplexed data];
   B --&gt;|process_qiime_run| C[read count QC];
-  B --&gt;|join_table_seqs + collapseNoMismatch| D[ASV table];
+  B --&gt;|join_table_seqs| D[ASV table];
   D --&gt;|plot_asv_length_hist| E[length histogram QC];
   D --&gt;|assignment_trnL / assignment_12S| F[taxonomy table];
   G[reference FASTA] --&gt; F;
@@ -2020,7 +2016,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 20, 2026 15:24:45 UTC">October 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 20:15:20 UTC">December 18, 2026</span>
   </span>
 
     
