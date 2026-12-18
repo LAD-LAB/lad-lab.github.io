@@ -1,14 +1,19 @@
 # Relative Abundance and CLR Transform
 
-This page will instruct you in the calculation of relative abundance and the centered log-ratio (CLR) transform, and provide background on the purpose and interpretation of each. These steps are intended to follow the [calculation of diversity](diversity.md) and precede the [creation of a PCA plot](pca.md).
+This page will instruct you in the calculation of relative abundance and the centered log-ratio (CLR) transform, and provide background on the purpose and interpretation of each. Like [diversity](diversity.md), relative abundance is calculated from read counts.
 
 ## Calculating Relative Abundance
 
 Relative abundance expresses each ASV's read count as a proportion of the total reads in its sample, rather than as a raw count — this makes samples with different sequencing depths comparable. 
 
-Feed in your *_filtered_* phyloseq, so that each proportion is calculated over food reads only:
+Feed in your *_filtered_* phyloseq, so that each proportion is calculated over food reads only.
+
+[Pruning](pruning.md) already removed empty samples and taxa. If you have subset samples since then (for example, to a single cohort), some taxa may now have zero reads, so prune again first. An empty taxon still enters each sample's CLR average as a pseudocount, which shifts the CLR values, and an empty sample gives NaN proportions.
 
 ``` r
+ps.filt <- prune_samples(sample_sums(ps.filt) > 0, ps.filt)
+ps.filt <- prune_taxa(taxa_sums(ps.filt) > 0, ps.filt)
+
 ps.ra <- microbiome::transform(ps.filt, 'compositional')
 ```
 

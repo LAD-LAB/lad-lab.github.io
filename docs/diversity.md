@@ -1,6 +1,6 @@
 # Calculating Diversity
 
-This page will instruct you in the calculation of various common diversity metrics that help us compare the complexity of different dietary profiles. These steps are intended to precede the [calculation of relative abundance](http://lad-lab.github.io/abundance.html).
+This page will instruct you in the calculation of various common diversity metrics that help us compare the complexity of different dietary profiles. Diversity should be calculated on read counts, not on [relative abundances](http://lad-lab.github.io/abundance.html).
 
 ## Alpha Diversity
 

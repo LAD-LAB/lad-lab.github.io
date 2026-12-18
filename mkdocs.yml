@@ -22,7 +22,7 @@ nav:
   - Reviewing Unassigned Taxa: reviewing.md
   - Filtering Taxa: taxafiltering.md
   - Filtering Samples: samplefiltering.md
-  - Pruning Taxa: pruning.md
+  - Pruning Taxa and Samples: pruning.md
   - Agglomerating Taxa: glomming.md
   - Calculating Diversity: diversity.md
   - Relative Abundance and CLR Transform: abundance.md
