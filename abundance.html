@@ -939,7 +939,7 @@
   <span class="md-ellipsis">
     
   
-    Pruning Taxa
+    Pruning Taxa and Samples
   
 
     
@@ -1348,11 +1348,15 @@
 
 
 <h1 id="relative-abundance-and-clr-transform">Relative Abundance and CLR Transform</h1>
-<p>This page will instruct you in the calculation of relative abundance and the centered log-ratio (CLR) transform, and provide background on the purpose and interpretation of each. These steps are intended to follow the <a href="diversity.html">calculation of diversity</a> and precede the <a href="pca.html">creation of a PCA plot</a>.</p>
+<p>This page will instruct you in the calculation of relative abundance and the centered log-ratio (CLR) transform, and provide background on the purpose and interpretation of each. Like <a href="diversity.html">diversity</a>, relative abundance is calculated from read counts.</p>
 <h2 id="calculating-relative-abundance">Calculating Relative Abundance</h2>
 <p>Relative abundance expresses each ASV's read count as a proportion of the total reads in its sample, rather than as a raw count — this makes samples with different sequencing depths comparable. </p>
-<p>Feed in your <em><em>filtered</em></em> phyloseq, so that each proportion is calculated over food reads only:</p>
-<div class="language-r highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ps.ra</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">microbiome</span><span class="o">::</span><span class="nf">transform</span><span class="p">(</span><span class="n">ps.filt</span><span class="p">,</span><span class="w"> </span><span class="s">'compositional'</span><span class="p">)</span>
+<p>Feed in your <em><em>filtered</em></em> phyloseq, so that each proportion is calculated over food reads only.</p>
+<p><a href="pruning.html">Pruning</a> already removed empty samples and taxa. If you have subset samples since then (for example, to a single cohort), some taxa may now have zero reads, so prune again first. An empty taxon still enters each sample's CLR average as a pseudocount, which shifts the CLR values, and an empty sample gives NaN proportions.</p>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ps.filt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">prune_samples</span><span class="p">(</span><span class="nf">sample_sums</span><span class="p">(</span><span class="n">ps.filt</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">ps.filt</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">ps.filt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">prune_taxa</span><span class="p">(</span><span class="nf">taxa_sums</span><span class="p">(</span><span class="n">ps.filt</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">ps.filt</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ps.ra</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">microbiome</span><span class="o">::</span><span class="nf">transform</span><span class="p">(</span><span class="n">ps.filt</span><span class="p">,</span><span class="w"> </span><span class="s">'compositional'</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="clr-transform">CLR Transform</h2>
 <p>A center log-ratio (CLR) transformation removes the constant-sum constraint of compositional data representing relative abundances (i.e., that all components sum to 1, or 100%) and linearizes relationships while preserving relative information. This allows for plotting the PCA using Euclidean distances, equivalent to computing Aitchison distance on the original compositional data. </p>
@@ -1390,7 +1394,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 25, 2026 19:38:53 UTC">September 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 21:40:35 UTC">December 18, 2026</span>
   </span>
 
     
