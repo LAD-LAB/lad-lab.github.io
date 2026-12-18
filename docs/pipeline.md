@@ -447,24 +447,20 @@ The output plot shows read counts across pipeline steps (raw, adapter trim, prim
 
 ### Data Preparation
 
-Now we create ASV tables from the QIIME 2 output. The `join_table_seqs()` function reads in the denoised feature table and representative sequences, replaces hash identifiers with actual DNA sequences, and transposes the table so that rows are samples and columns are ASVs. Then, `dada2::collapseNoMismatch()` merges any ASVs that are perfect subsequences of one another:
+Now we create ASV tables from the QIIME 2 output. The `join_table_seqs()` function reads in the denoised feature table and representative sequences, replaces hash identifiers with actual DNA sequences, and transposes the table so that rows are samples and columns are ASVs:
 
 ``` r
 if(dir.exists(qiime.dir.trnL)) {
-  qiime.asvtab.trnL <- dada2::collapseNoMismatch(
-    join_table_seqs(
-      read_qza(file.path(qiime.dir.trnL, '4_denoised-table.qza')),
-      read_qza(file.path(qiime.dir.trnL, '4_denoised-seqs.qza'))
-    )
+  qiime.asvtab.trnL <- join_table_seqs(
+    read_qza(file.path(qiime.dir.trnL, '4_denoised-table.qza')),
+    read_qza(file.path(qiime.dir.trnL, '4_denoised-seqs.qza'))
   )
 }
 
 if(dir.exists(qiime.dir.12S)) {
-  qiime.asvtab.12S <- dada2::collapseNoMismatch(
-    join_table_seqs(
-      read_qza(file.path(qiime.dir.12S, '4_denoised-table.qza')),
-      read_qza(file.path(qiime.dir.12S, '4_denoised-seqs.qza'))
-    )
+  qiime.asvtab.12S <- join_table_seqs(
+    read_qza(file.path(qiime.dir.12S, '4_denoised-table.qza')),
+    read_qza(file.path(qiime.dir.12S, '4_denoised-seqs.qza'))
   )
 }
 ```
@@ -644,7 +640,7 @@ If everything looks good, you have successfully created trnL and 12S phyloseqs. 
 graph TD
   A[sequencing data] -->|cluster pipeline| B[demultiplexed data];
   B -->|process_qiime_run| C[read count QC];
-  B -->|join_table_seqs + collapseNoMismatch| D[ASV table];
+  B -->|join_table_seqs| D[ASV table];
   D -->|plot_asv_length_hist| E[length histogram QC];
   D -->|assignment_trnL / assignment_12S| F[taxonomy table];
   G[reference FASTA] --> F;
